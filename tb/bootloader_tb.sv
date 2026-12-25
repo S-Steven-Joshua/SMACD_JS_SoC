@@ -61,6 +61,8 @@ module bootloader_tb;
 
     initial
     begin
+        $dumpfile("bootloader_tb.vcd");
+        $dumpvars(0, bootloader_tb); 
         clk     = 1'b0;
         rst     = 1'b1;
         data_in = 8'h00;
