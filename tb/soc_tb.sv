@@ -172,6 +172,8 @@ module soc_tb;
     //========================================================
 
     initial begin
+        $dumpfile("soc_tb.vcd");
+        $dumpvars(0, soc_tb);
 
         clk = 1'b0;
         rst = 1'b1;
