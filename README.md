@@ -4,7 +4,7 @@ JS-SoC is a small 32-bit RISC-V microcontroller, taken from SystemVerilog to GDS
 
 **Authors:** S Steven Joshua, Aniruddhan S, Dr Annis Fathima
 
-![Routed layout](<img width="1000" height="1000" alt="layout" src="https://github.com/user-attachments/assets/e7c1daf3-569f-4580-b653-4245ae955887" />)
+<img width="1000" height="1000" alt="layout" src="https://github.com/user-attachments/assets/e7c1daf3-569f-4580-b653-4245ae955887" />
 
 *Routed layout with pad ring, before seal ring and metal fill.*
 
