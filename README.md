@@ -4,9 +4,9 @@ JS-SoC is a small 32-bit RISC-V microcontroller, taken from SystemVerilog to GDS
 
 **Authors:** S Steven Joshua, Aniruddhan S, Dr Annis Fathima
 
-<img width="600" alt="Routed layout of JS-SoC" src="https://github.com/user-attachments/assets/e7c1daf3-569f-4580-b653-4245ae955887" />
+<img width="600" alt="Final layout of JS-SoC" src="images/Final_GDS_all.png" />
 
-*Routed layout with pad ring, before seal ring and metal fill.*
+*Final layout with pad ring, seal ring and metal fill, with all layers shown.*
 
 ## Results
 
@@ -43,7 +43,7 @@ These are post-layout estimates, not silicon measurements.
 | Magic DRC, final GDS | Magic | 4,683 reports, see [Known issues](#known-issues) |
 | Synthesized netlist simulation | Icarus Verilog | Passed: outputs match RTL in all 24,474 cycles, for 3 flip-flop start states |
 | Routed netlist simulation with SDF | Icarus Verilog | Passed: outputs match RTL in all 24,474 cycles, slow and fast corner |
-| Equivalence: RTL vs synthesized netlist | Yosys | **TODO** |
+| Equivalence: RTL vs synthesized netlist | Yosys | Not completed: the run stopped without a result, see [Known issues](#known-issues) |
 | Equivalence: synthesized vs routed netlist | Yosys | Passed: all 16,335 points proven |
 
 ### RTL simulation
@@ -124,7 +124,16 @@ vvp bounds.vvp +test=4   # tests 1 to 7
 |---|---|
 | LibreLane | 3.0.11, `ghcr.io/librelane/librelane:3.0.11` |
 | Flow template | [ihp-sg13g2-librelane-template](https://github.com/IHP-GmbH/ihp-sg13g2-librelane-template) |
-| IHP SG13G2 PDK | [IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) commit `e73adb4045731ddec21634146d536380057f6a26`. In the folders we use, 1,212 of 1,213 files match; **TODO: explain** the change in `libs.tech/librelane/sg13g2_stdcell/config.tcl` |
+| IHP SG13G2 PDK | [IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) commit `e73adb4045731ddec21634146d536380057f6a26`. In the folders we use, 1,212 of 1,213 files match. We added timing library paths to the other one, as shown below |
+
+**PDK change:** these lines were added at the end of `libs.tech/librelane/sg13g2_stdcell/config.tcl`. They tell LibreLane 3.0.11 which standard-cell timing library to use at each corner. The libraries themselves are unchanged. To repeat the flow, add the same lines:
+
+```tcl
+set ::env(LIB) [dict create]
+dict set ::env(LIB) "*_fast_1p32V_m40C" [list "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_fast_1p32V_m40C.lib"]
+dict set ::env(LIB) "*_slow_1p08V_125C" [list "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_slow_1p08V_125C.lib"]
+dict set ::env(LIB) "*_typ_1p20V_25C" [list "$::env(PDK_ROOT)/$::env(PDK)/libs.ref/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"]
+```
 
 Yosys, OpenROAD, KLayout, Magic and Netgen come from the LibreLane image.
 
@@ -166,7 +175,7 @@ The final layout came from several resumed LibreLane runs, not one push-button r
 
 <img width="700" alt="Chip after detailed routing" src="images/DetailedRouting.png" />
 
-**Final GDS** with metal fill and seal ring, in KLayout:
+**Final GDS** with metal fill and seal ring, in KLayout. Only the top hierarchy levels are drawn here; the picture at the top of this page shows all of them:
 
 <img width="700" alt="Final GDS with metal fill and seal ring" src="images/Final_GDS.png" />
 
@@ -209,6 +218,7 @@ Colours are relative within each map and don't show temperature.
 <img width="700" alt="LibreLane sign-off summary" src="images/Klayout_Antenna_DRC_LVS/DRC_LVS_Antenna_Klayout.png" />
 
 </details>
+
 ### Changes to the standard flow
 
 - LibreLane's `io.tcl` was patched to read the pad timing library of each corner.
@@ -248,11 +258,12 @@ What these checks don't cover:
 - Icarus Verilog doesn't check setup and hold. Static timing analysis does.
 - Icarus Verilog can't load every delay in the routed SDF file. The script writes the wire delays into a simulation copy of the netlist and loads the cell delays with `$sdf_annotate`. Where a cell delay depends on other inputs, the slow corner uses the largest value and the fast corner the smallest. Wires between output pads and chip pins are left out.
 - The store queue, data memory and registers have no reset, so gate-level simulation would start them as unknown (`x`). The script replaces the PDK flip-flop model with an equivalent one that starts at a known value: all 0, all 1 and random for the synthesized netlist, and random for the routed netlist.
-- In the RTL equivalence check, Yosys re-encodes the RTL state machines as synthesis did, so that step isn't checked. The result holds from the first reset onwards: the script first proves which register states can't occur after a reset, and then leaves them out.
+- In the RTL equivalence check, Yosys re-encodes the RTL state machines as synthesis did, so that step isn't checked. A completed proof would hold from the first reset onwards: the script first proves which register states can't occur after a reset, and then leaves them out.
 - The equivalence checks assume both designs start from the same register contents. For the clock, the script only checks that every flip-flop clock traces back to the clock pad with the right polarity, not its timing.
 
 ## Known issues
 
+- **RTL equivalence isn't proven.** The Yosys run comparing the RTL with the synthesized netlist stopped after about 15 hours without a result. So this check has neither passed nor shown a mismatch. The two were compared only by simulation with one test program, where the chip outputs matched in all 24,474 cycles.
 - **Magic DRC reports 4,683 errors.** All are in the pad area or seal ring, and none are in the core. KLayout reports 0 errors on the same GDS. We have not confirmed each one with IHP.
 
   | Count | Message | Location |
