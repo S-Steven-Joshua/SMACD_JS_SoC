@@ -268,4 +268,11 @@ What these checks don't cover:
 
 ## License
 
-**TODO: add a LICENSE file, for example Apache-2.0.**
+Copyright 2026 S Steven Joshua, Aniruddhan S and Annis Fathima.
+
+This project is licensed under the [Apache License 2.0](LICENSE).
+
+Some files come from other Apache-2.0 projects. Any copyright notices in them are kept:
+
+- `src/chip_top.sv` and the files in `librelane/` are based on the LibreLane chip template.
+- `librelane/fill/filler.py`, `filler2.py` and the two `.lym` files are changed copies of fill scripts from the IHP Open PDK.
