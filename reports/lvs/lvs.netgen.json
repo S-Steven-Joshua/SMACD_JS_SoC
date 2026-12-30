@@ -1,0 +1,1217 @@
+[
+  {
+   "pins": [
+      [
+        "VDD",
+        "VSS"
+      ], [
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A0",
+        "A1",
+        "S",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A0",
+        "A1",
+        "S",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "VDD",
+        "VSS"
+      ], [
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "VDD",
+        "VSS"
+      ], [
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "VDD",
+        "VSS"
+      ], [
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "L_HI",
+        "VDD",
+        "VSS"
+      ], [
+        "L_HI",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ], [
+        "Q",
+        "CLK",
+        "D",
+        "RESET_B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "S0",
+        "S1",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "S0",
+        "S1",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A_N",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A_N",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B_N",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B_N",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "c2p",
+        "c2p_en",
+        "iovdd",
+        "iovss",
+        "p2c",
+        "pad",
+        "vdd",
+        "vss"
+      ], [
+        "c2p",
+        "c2p_en",
+        "iovdd",
+        "iovss",
+        "p2c",
+        "pad",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "D",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "pad"
+      ], [
+        "pad"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A_N",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A_N",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "pad",
+        "padres",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "pad",
+        "padres",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "c2p",
+        "iovdd",
+        "iovss",
+        "pad",
+        "vdd",
+        "vss"
+      ], [
+        "c2p",
+        "iovdd",
+        "iovss",
+        "pad",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "L_LO",
+        "VDD",
+        "VSS"
+      ], [
+        "L_LO",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A1",
+        "A2",
+        "B1",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "p2c",
+        "pad",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "p2c",
+        "pad",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ], [
+        "Y",
+        "A",
+        "B",
+        "C",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ], [
+        "X",
+        "A",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "pins": [
+      [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ], [
+        "iovdd",
+        "iovss",
+        "vdd",
+        "vss"
+      ]
+   ]
+  },
+  {
+   "name": [
+      "chip_top",
+      "chip_top"
+   ],
+   "devices": [
+       [
+         ["sg13g2_decap_8", 1],
+         ["sg13g2_dlygate4sd3_1", 4272],
+         ["sg13g2_mux2_1", 1923],
+         ["sg13g2_fill_2", 1],
+         ["sg13g2_fill_1", 1],
+         ["sg13g2_a21o_1", 143],
+         ["sg13g2_or2_1", 363],
+         ["sg13g2_nand2_1", 1821],
+         ["sg13g2_a22oi_1", 645],
+         ["sg13g2_decap_4", 1],
+         ["sg13g2_and2_1", 284],
+         ["sg13g2_tiehi", 3712],
+         ["sg13g2_a21oi_1", 1188],
+         ["sg13g2_o21ai_1", 2431],
+         ["sg13g2_dfrbpq_1", 3712],
+         ["sg13g2_a221oi_1", 523],
+         ["sg13g2_buf_1", 2593],
+         ["sg13g2_mux4_1", 413],
+         ["sg13g2_buf_8", 424],
+         ["sg13g2_nand3_1", 189],
+         ["sg13g2_nor2_1", 621],
+         ["sg13g2_inv_1", 895],
+         ["sg13g2_nor4_1", 58],
+         ["sg13g2_xor2_1", 65],
+         ["sg13g2_buf_2", 28],
+         ["sg13g2_nor3_1", 365],
+         ["sg13g2_Filler400", 80],
+         ["sg13g2_or3_1", 67],
+         ["sg13g2_and3_1", 35],
+         ["sg13g2_nand2b_1", 171],
+         ["sg13g2_nor2b_1", 125],
+         ["sg13g2_IOPadInOut30mA", 8],
+         ["sg13g2_xnor2_1", 144],
+         ["sg13g2_Filler2000", 44],
+         ["sg13g2_and4_1", 9],
+         ["sg13g2_inv_4", 5],
+         ["sg13g2_antennanp", 48],
+         ["sg13g2_or4_1", 18],
+         ["sg13g2_nand4_1", 75],
+         ["bondpad_70x70_novias", 40],
+         ["sg13g2_inv_2", 55],
+         ["sg13g2_nand3b_1", 20],
+         ["sg13g2_Filler1000", 8],
+         ["sg13g2_IOPadAnalog", 8],
+         ["sg13g2_IOPadOut30mA", 8],
+         ["sg13g2_nor2_2", 3],
+         ["sg13g2_Corner", 4],
+         ["sg13g2_inv_8", 3],
+         ["sg13g2_tielo", 19],
+         ["sg13g2_nand2_2", 1],
+         ["sg13g2_IOPadVss", 1],
+         ["sg13g2_a21oi_2", 2],
+         ["sg13g2_IOPadIn", 12],
+         ["sg13g2_buf_4", 1],
+         ["sg13g2_nor3_2", 1],
+         ["sg13g2_IOPadIOVss", 1],
+         ["sg13g2_buf_16", 1],
+         ["sg13g2_IOPadIOVdd", 1],
+         ["sg13g2_IOPadVdd", 1 ]
+       ], [
+         ["sg13g2_decap_8", 1 ],
+         ["sg13g2_dlygate4sd3_1", 4272 ],
+         ["sg13g2_mux2_1", 1923 ],
+         ["sg13g2_fill_2", 1 ],
+         ["sg13g2_fill_1", 1 ],
+         ["sg13g2_a21o_1", 143 ],
+         ["sg13g2_or2_1", 363 ],
+         ["sg13g2_nand2_1", 1821 ],
+         ["sg13g2_a22oi_1", 645 ],
+         ["sg13g2_decap_4", 1 ],
+         ["sg13g2_and2_1", 284 ],
+         ["sg13g2_tiehi", 3712 ],
+         ["sg13g2_a21oi_1", 1188 ],
+         ["sg13g2_o21ai_1", 2431 ],
+         ["sg13g2_dfrbpq_1", 3712 ],
+         ["sg13g2_a221oi_1", 523 ],
+         ["sg13g2_buf_1", 2593 ],
+         ["sg13g2_mux4_1", 413 ],
+         ["sg13g2_buf_8", 424 ],
+         ["sg13g2_nand3_1", 189 ],
+         ["sg13g2_nor2_1", 621 ],
+         ["sg13g2_inv_1", 895 ],
+         ["sg13g2_nor4_1", 58 ],
+         ["sg13g2_xor2_1", 65 ],
+         ["sg13g2_buf_2", 28 ],
+         ["sg13g2_nor3_1", 365 ],
+         ["sg13g2_Filler400", 80 ],
+         ["sg13g2_or3_1", 67 ],
+         ["sg13g2_and3_1", 35 ],
+         ["sg13g2_nand2b_1", 171 ],
+         ["sg13g2_nor2b_1", 125 ],
+         ["sg13g2_IOPadInOut30mA", 8 ],
+         ["sg13g2_xnor2_1", 144 ],
+         ["sg13g2_Filler2000", 44 ],
+         ["sg13g2_and4_1", 9 ],
+         ["sg13g2_inv_4", 5 ],
+         ["sg13g2_antennanp", 48 ],
+         ["sg13g2_or4_1", 18 ],
+         ["sg13g2_nand4_1", 75 ],
+         ["bondpad_70x70_novias", 40 ],
+         ["sg13g2_inv_2", 55 ],
+         ["sg13g2_nand3b_1", 20 ],
+         ["sg13g2_Filler1000", 8 ],
+         ["sg13g2_IOPadAnalog", 8 ],
+         ["sg13g2_IOPadOut30mA", 8 ],
+         ["sg13g2_nor2_2", 3 ],
+         ["sg13g2_Corner", 4 ],
+         ["sg13g2_inv_8", 3 ],
+         ["sg13g2_tielo", 19 ],
+         ["sg13g2_nand2_2", 1 ],
+         ["sg13g2_IOPadVss", 1 ],
+         ["sg13g2_a21oi_2", 2 ],
+         ["sg13g2_IOPadIn", 12 ],
+         ["sg13g2_buf_4", 1 ],
+         ["sg13g2_nor3_2", 1 ],
+         ["sg13g2_IOPadIOVss", 1 ],
+         ["sg13g2_buf_16", 1 ],
+         ["sg13g2_IOPadIOVdd", 1 ],
+         ["sg13g2_IOPadVdd", 1 ]
+       ]
+   ],
+   "nets": [
+    27491,
+    27491
+   ],
+   "badnets": [
+   ],
+   "badelements": [
+   ],
+   "pins": [
+      [
+        "IOVDD",
+        "IOVSS",
+        "analog_PAD[4]",
+        "analog_PAD[6]",
+        "analog_PAD[1]",
+        "analog_PAD[3]",
+        "analog_PAD[5]",
+        "analog_PAD[0]",
+        "analog_PAD[7]",
+        "analog_PAD[2]",
+        "bidir_PAD[6]",
+        "bidir_PAD[7]",
+        "bidir_PAD[0]",
+        "bidir_PAD[1]",
+        "bidir_PAD[2]",
+        "bidir_PAD[3]",
+        "bidir_PAD[4]",
+        "bidir_PAD[5]",
+        "clk_PAD",
+        "input_PAD[0]",
+        "input_PAD[4]",
+        "input_PAD[2]",
+        "input_PAD[3]",
+        "input_PAD[6]",
+        "input_PAD[5]",
+        "input_PAD[7]",
+        "input_PAD[1]",
+        "input_PAD[8]",
+        "input_PAD[9]",
+        "output_PAD[1]",
+        "output_PAD[3]",
+        "output_PAD[0]",
+        "output_PAD[4]",
+        "output_PAD[6]",
+        "output_PAD[5]",
+        "output_PAD[7]",
+        "output_PAD[2]",
+        "rst_n_PAD",
+        "VDD",
+        "VSS"
+      ], [
+        "IOVDD",
+        "IOVSS",
+        "analog_PAD[4]",
+        "analog_PAD[6]",
+        "analog_PAD[1]",
+        "analog_PAD[3]",
+        "analog_PAD[5]",
+        "analog_PAD[0]",
+        "analog_PAD[7]",
+        "analog_PAD[2]",
+        "bidir_PAD[6]",
+        "bidir_PAD[7]",
+        "bidir_PAD[0]",
+        "bidir_PAD[1]",
+        "bidir_PAD[2]",
+        "bidir_PAD[3]",
+        "bidir_PAD[4]",
+        "bidir_PAD[5]",
+        "clk_PAD",
+        "input_PAD[0]",
+        "input_PAD[4]",
+        "input_PAD[2]",
+        "input_PAD[3]",
+        "input_PAD[6]",
+        "input_PAD[5]",
+        "input_PAD[7]",
+        "input_PAD[1]",
+        "input_PAD[8]",
+        "input_PAD[9]",
+        "output_PAD[1]",
+        "output_PAD[3]",
+        "output_PAD[0]",
+        "output_PAD[4]",
+        "output_PAD[6]",
+        "output_PAD[5]",
+        "output_PAD[7]",
+        "output_PAD[2]",
+        "rst_n_PAD",
+        "VDD",
+        "VSS"
+      ]
+   ]
+  }
+]

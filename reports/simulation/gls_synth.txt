@@ -1,0 +1,70 @@
+Netlist: /home/aniruddhan/ASIC/SMACD/ihp-sg13-librelane-template/librelane/runs/JS_SOC_FULL_GDS_2/06-yosys-synthesis/chip_top.nl.v
+Cell models prepared: 16 delayed groups, 108 timing checks removed, 8 flip-flop models
+Icarus: LibreLane image, supports wire delays
+Icarus Verilog version 13.0 (devel) ()
+=== RTL
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 0.000
+ALL TESTS PASSED
+=== Synthesized netlist
+Flip-flops start as all 0
+Flip-flops start as all 1
+Flip-flops start as random
+--- start0
+VCD info: dumpfile start0.vcd opened for output.
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 0.100
+ALL TESTS PASSED
+chip_tb.v:172: $finish called at 699542562 (1ps)
+Outputs match RTL in all 24474 cycles
+--- start1
+VCD info: dumpfile start1.vcd opened for output.
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 0.100
+ALL TESTS PASSED
+chip_tb.v:172: $finish called at 699542562 (1ps)
+Outputs match RTL in all 24474 cycles
+--- random
+VCD info: dumpfile random.vcd opened for output.
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 0.100
+ALL TESTS PASSED
+chip_tb.v:172: $finish called at 699542562 (1ps)
+Outputs match RTL in all 24474 cycles
+SYNTH NETLIST SIMULATION PASSED

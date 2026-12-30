@@ -1,0 +1,13 @@
+Preparing netlists (routed)
+  syn: 20035 cells, 3712 flip-flops, 44153 gates
+  all flip-flop clocks trace to the clock pad with the right polarity
+  pnr: 65126 cells, 3712 flip-flops, 51380 gates
+  all flip-flop clocks trace to the clock pad with the right polarity
+Proving equivalence (routed). This can take a long time. Full log: /home/aniruddhan/JS_SOC_equiv/routed/equiv.log
+Time: 35 min
+Inputs joined: RTL/reference side 47280, netlist side 23579
+Pairs with different names: 0
+Found 16335 $equiv cells in equiv:
+  Of those cells 16335 are proven and 0 are unproven.
+  Equivalence successfully proven!
+EQUIVALENCE (routed) PASSED

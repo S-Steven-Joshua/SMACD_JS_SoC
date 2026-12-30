@@ -1,0 +1,64 @@
+Netlist: /home/aniruddhan/ASIC/SMACD/ihp-sg13-librelane-template/librelane/runs/JS_SOC_FINAL/final/nl/chip_top.nl.v
+Cell models prepared: 16 delayed groups, 108 timing checks removed, 8 flip-flop models
+slow.sdf: 54050 wire delays (largest 0.093 ns), 50354 cell delays, 27463 conditional values merged
+  left out: 24 chip-pin wires (largest 0.000 ns), 100 on antenna cells or bidirectional pads
+fast.sdf: 54050 wire delays (largest 0.088 ns), 50354 cell delays, 27463 conditional values merged
+  left out: 24 chip-pin wires (largest 0.000 ns), 100 on antenna cells or bidirectional pads
+Icarus Verilog version 13.0 (devel) ()
+=== RTL
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 0.000
+ALL TESTS PASSED
+=== Routed netlist with SDF (slow and fast corner, running together)
+--- slow
+VCD info: dumpfile slow.vcd opened for output.
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 7.439
+ALL TESTS PASSED
+chip_tb.v:172: $finish called at 699542562 (1ps)
+SDF errors: 8
+SDF ERROR: slow.sdf:172996: Unable to match ModPath pad -> pad in chip_tb.dut.analogs_0__analog_pad
+SDF ERROR: slow.sdf:173005: Unable to match ModPath pad -> pad in chip_tb.dut.analogs_1__analog_pad
+SDF ERROR: slow.sdf:173014: Unable to match ModPath pad -> pad in chip_tb.dut.analogs_2__analog_pad
+SDF delays applied: yes (7.439 ns clock to PWM pad)
+Outputs match RTL in all 24474 cycles
+--- fast
+VCD info: dumpfile fast.vcd opened for output.
+Program loaded after 183 cycles
+PASS : tx idles high
+Word on tx = deadbeef, pulses pwm=2429 timer1=1278 timer2=1103
+PASS : tx returned the rx word
+PASS : PWM is running
+PASS : timer 1 is running
+PASS : timer 2 is running
+PASS : no unknown outputs
+PASS : spare pads are low
+Cycles compared = 24474, unknown samples = 0
+CLOCK_TO_PAD_DELAY_NS 2.899
+ALL TESTS PASSED
+chip_tb.v:172: $finish called at 699542562 (1ps)
+SDF errors: 8
+SDF ERROR: fast.sdf:172996: Unable to match ModPath pad -> pad in chip_tb.dut.analogs_0__analog_pad
+SDF ERROR: fast.sdf:173005: Unable to match ModPath pad -> pad in chip_tb.dut.analogs_1__analog_pad
+SDF ERROR: fast.sdf:173014: Unable to match ModPath pad -> pad in chip_tb.dut.analogs_2__analog_pad
+SDF delays applied: yes (2.899 ns clock to PWM pad)
+Outputs match RTL in all 24474 cycles
+ROUTED NETLIST SIMULATION PASSED
