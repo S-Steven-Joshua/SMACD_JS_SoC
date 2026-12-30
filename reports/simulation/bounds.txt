@@ -1,0 +1,31 @@
+=== test 1
+BOOT n=22 cycles=179
+PWM hi=3 lo=7
+TIMER pulse hi=11 lo=8
+TIMER square hi=11 lo=11
+UART word=Hi!! span_cycles=12159
+LATENCY store->peripheral strobe: uart=5 pwm=5 timer=2
+pushes=4 drops=0
+TEST 1 checks=33 fails=0
+/home/aniruddhan/Downloads/tb_updated_v3.sv:250: $finish called at 123170000 (1ps)
+=== test 2
+RX valid->x7 loaded cycles=5
+ECHO SMAC
+TEST 2 checks=4 fails=0
+/home/aniruddhan/Downloads/tb_updated_v3.sv:250: $finish called at 241730000 (1ps)
+=== test 4
+BURST26 target=PWM accepted=12 lost=14 first_lost_store=6
+BURST26 target=UART accepted=6 lost=20 first_lost_store=6
+TEST 4 checks=0 fails=0
+/home/aniruddhan/Downloads/tb_updated_v3.sv:250: $finish called at 8940000 (1ps)
+=== test 5
+LOOP spacing=2 stores=1499 lost=497 completed=999
+LOOP spacing=3 stores=1000 lost=0 completed=999
+LOOP spacing=4 stores=750 lost=0 completed=749
+LOOP spacing=5 stores=600 lost=0 completed=599
+TEST 5 checks=0 fails=0
+/home/aniruddhan/Downloads/tb_updated_v3.sv:250: $finish called at 122360000 (1ps)
+=== test 6
+BNE (equal operands) x3=4016393893, RV32I requires 1
+TEST 6 checks=5000 fails=0
+/home/aniruddhan/Downloads/tb_updated_v3.sv:250: $finish called at 606670000 (1ps)

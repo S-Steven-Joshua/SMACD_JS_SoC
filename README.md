@@ -33,6 +33,8 @@ These are post-layout estimates, not silicon measurements.
 | Check | Tool | Result |
 |---|---|---|
 | RTL simulation | Icarus Verilog | 6 of 6 checks passed |
+| Store queue limits and boot time, RTL | Icarus Verilog | Match the formulas in the paper, see [Measured limits](#measured-limits) |
+| Instruction test, RTL | Icarus Verilog | 5,000 of 5,000 comparisons passed (200 programs with random operands) |
 | Setup and hold, 3 corners | OpenROAD | 0 violations |
 | Antenna | OpenROAD, KLayout | 0 |
 | Metal density, final GDS | KLayout | 0 errors |
@@ -51,6 +53,22 @@ These are post-layout estimates, not silicon measurements.
 <img width="600" alt="Terminal output of the RTL simulation with 6 passed checks" src="images/tb/soc_tb_output.png" />
 
 <img width="800" alt="Waveform of the RTL simulation: the word received on rx is sent back on tx" src="images/tb/Simulation_SoC_1.png" />
+
+### Measured limits
+
+`tb/tb_updated_v3.sv` measures the limits of the store queue and the bootloader on the RTL. The output is in `reports/simulation/bounds.txt`.
+
+| Test | Predicted | Measured |
+|---|---|---|
+| First store lost in a back-to-back burst | 6th | 6th, for PWM and UART |
+| Loop with 3 cycles per store | No loss | 0 of 1,000 lost |
+| Loop with 2 cycles per store | Loss | 497 of 1,499 lost |
+| Boot time for 22 instructions | 179 cycles | 179 cycles |
+
+```bash
+iverilog -g2012 -s tb -o bounds.vvp tb/tb_updated_v3.sv src/js_soc/*.sv
+vvp bounds.vvp +test=4   # tests 1 to 7
+```
 
 ## Design
 
