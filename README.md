@@ -140,6 +140,75 @@ The final layout came from several resumed LibreLane runs, not one push-button r
    - `snap_fill.py` moves the fill onto the 5 nm grid and removes squares that break spacing.
 4. **Sign-off** ran on the filled GDS, except LVS, which reads the routed layout before fill. The timing results also exclude the fill.
 
+### Pictures of each stage
+
+**RTL blocks**, drawn by Yosys from the top module:
+
+<img width="800" alt="Block diagram of the RTL top module" src="images/rtl_blocks.png" />
+
+**Synthesized gates.** The full netlist has about 20,000 cells, so this shows only the logic that drives the UART transmit pad:
+
+<img width="800" alt="Synthesized gates that drive the UART transmit pad" src="images/synth_gates.png" />
+
+**Floorplan:** outlines of the die (outer) and the core (inner).
+
+<img width="700" alt="Floorplan with die and core outlines" src="images/floorplan.png" />
+
+**Pad ring and power grid:**
+
+<img width="700" alt="Pad ring and power grid" src="images/Pdn.png" />
+
+**Placement**, zoomed in on the upper part of the core:
+
+<img width="700" alt="Placed standard cells under the power grid" src="images/Placement.png" />
+
+**Detailed routing:**
+
+<img width="700" alt="Chip after detailed routing" src="images/DetailedRouting.png" />
+
+**Final GDS** with metal fill and seal ring, in KLayout:
+
+<img width="700" alt="Final GDS with metal fill and seal ring" src="images/Final_GDS.png" />
+
+<details>
+<summary>Heat maps</summary>
+
+Colours are relative within each map and don't show temperature.
+
+**Power density**, typical corner:
+
+<img width="700" alt="Power density heat map" src="images/post_sta.png" />
+
+**Pin density:**
+
+<img width="700" alt="Pin density heat map" src="images/pin_density.png" />
+
+**Estimated routing congestion:**
+
+<img width="700" alt="Estimated routing congestion heat map" src="images/Estimated_Congestion.png" />
+
+</details>
+
+<details>
+<summary>Terminal output of the checks</summary>
+
+**Synthesized netlist simulation:**
+
+<img width="700" alt="Synthesized netlist simulation passed" src="images/gate_level_simulation/gatelevel_simulation.png" />
+
+**Routed netlist simulation with SDF delays.** The 8 SDF errors in each corner are on analog pads, which the design doesn't use:
+
+<img width="700" alt="Routed netlist simulation passed" src="images/Routed_Netlist%20Simulation/Routed_Netlist.png" />
+
+**Equivalence of the synthesized and routed netlists:**
+
+<img width="700" alt="Routed equivalence check passed" src="images/Equivalence/Routed_Equivalence.png" />
+
+**LibreLane sign-off.** DRC is marked as failed because of the Magic reports explained in [Known issues](#known-issues). KLayout DRC has 0 errors:
+
+<img width="700" alt="LibreLane sign-off summary" src="images/Klayout_Antenna_DRC_LVS/DRC_LVS_Antenna_Klayout.png" />
+
+</details>
 ### Changes to the standard flow
 
 - LibreLane's `io.tcl` was patched to read the pad timing library of each corner.
