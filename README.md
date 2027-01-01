@@ -4,6 +4,8 @@ JS-SoC is a small 32-bit RISC-V microcontroller, taken from SystemVerilog to GDS
 
 **Authors:** S Steven Joshua, Aniruddhan S, Dr Annis Fathima
 
+[![reproduce](https://github.com/S-Steven-Joshua/SMACD_JS_SoC/actions/workflows/reproduce.yml/badge.svg)](https://github.com/S-Steven-Joshua/SMACD_JS_SoC/actions/workflows/reproduce.yml)
+
 <img width="600" alt="Final layout of JS-SoC" src="images/Final_GDS_all.png" />
 
 *Final layout with pad ring, seal ring and metal fill, with all layers shown.*
@@ -70,6 +72,36 @@ iverilog -g2012 -s tb -o bounds.vvp tb/tb_updated_v3.sv src/js_soc/*.sv
 vvp bounds.vvp +test=4   # tests 1 to 7
 ```
 
+## Reproduce the results
+
+On Linux with Git, Python 3 and Docker:
+
+```bash
+git clone https://github.com/S-Steven-Joshua/SMACD_JS_SoC.git
+cd SMACD_JS_SoC
+make reproduce
+```
+
+This downloads the LibreLane 3.0.11 image and the needed parts of the IHP PDK at the commit listed under [Tools](#tools). It then repeats these checks and prints PASS or FAIL for each:
+
+| Check | Expected result |
+|---|---|
+| RTL simulation | 6 of 6 checks |
+| Store queue limits, boot time, instruction test | Same output as `reports/simulation/bounds.txt` |
+| Synthesized netlist simulation, 3 start states | Same outputs as the RTL in every cycle |
+| Checksum of the final GDS | Matches `gds/chip_top.gds.sha256` |
+| KLayout density, antenna and DRC on the final GDS | 0 errors |
+
+`make sim` and `make layout` run only one half. `make equiv-routed` repeats the formal proof of the routed netlist, which took 35 minutes on our laptop. Logs are written to `build/`. GitHub Actions runs `make reproduce` after every change, see the badge at the top.
+
+**Not covered by `make reproduce`:**
+
+- **Building the layout again from the RTL.** It took several resumed runs and manual fill steps, see [How the layout was made](#how-the-layout-was-made).
+- **LVS, static timing and power.** Their reports are in `reports/`.
+- **The routed netlist simulation with SDF delays.** It needs SDF files that are not in this repository yet.
+
+An older revision of the design was also simulated in Vivado, a proprietary tool, as a cross-check. No result in this README depends on it.
+
 ## Design
 
 - Single-cycle core with 25 RV32I instructions, 32-word instruction memory and 16-word data memory
@@ -111,7 +143,8 @@ vvp bounds.vvp +test=4   # tests 1 to 7
 |---|---|
 | `src/` | RTL |
 | `tb/` | RTL testbenches |
-| `verification/` | `chip_tb.v`, `run_gls.sh`, `run_equiv.sh`, `collect_github.sh` |
+| `Makefile` | `make reproduce` and its parts |
+| `verification/` | `reproduce.sh`, `run_gls.sh`, `run_equiv.sh`, `chip_tb.v`, `collect_github.sh` |
 | `librelane/` | Flow configuration, constraints, power grid and `fill/` scripts |
 | `reports/` | DRC, LVS, antenna, density, timing and simulation reports |
 | `netlist/` | Synthesized and routed netlists |
@@ -123,7 +156,7 @@ vvp bounds.vvp +test=4   # tests 1 to 7
 | Tool | Version |
 |---|---|
 | LibreLane | 3.0.11, `ghcr.io/librelane/librelane:3.0.11` |
-| Flow template | [ihp-sg13g2-librelane-template](https://github.com/IHP-GmbH/ihp-sg13g2-librelane-template) |
+| Flow template | [ihp-sg13-librelane-template](https://github.com/IHP-GmbH/ihp-sg13-librelane-template) |
 | IHP SG13G2 PDK | [IHP-Open-PDK](https://github.com/IHP-GmbH/IHP-Open-PDK) commit `e73adb4045731ddec21634146d536380057f6a26`. In the folders we use, 1,212 of 1,213 files match. We added timing library paths to the other one, as shown below |
 
 **PDK change:** these lines were added at the end of `libs.tech/librelane/sg13g2_stdcell/config.tcl`. They tell LibreLane 3.0.11 which standard-cell timing library to use at each corner. The libraries themselves are unchanged. To repeat the flow, add the same lines:
@@ -242,7 +275,7 @@ Colours are relative within each map and don't show temperature.
 
 ## Running the checks
 
-The scripts expect the folder names used on our machine; edit the paths at the top of each one. Run them one at a time:
+`make reproduce` is the easy way, see [Reproduce the results](#reproduce-the-results). To run a script directly after your own LibreLane run, edit the paths at the top of it. Run them one at a time:
 
 ```bash
 bash verification/run_gls.sh synth      # synthesized netlist against RTL

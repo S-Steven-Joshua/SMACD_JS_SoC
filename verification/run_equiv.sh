@@ -19,18 +19,19 @@
 #    (every flip-flop clock must trace back to the clock pad without inversion).
 MODE="$1"
 case "$MODE" in rtl|routed) ;; *) echo "Usage: bash run_equiv.sh rtl|routed"; exit 1;; esac
-[ -z "$(docker ps -q)" ] || { echo "Another docker job is still running. Stopping."; exit 1; }
+[ -n "${JS_ALLOW_BUSY:-}" ] || [ -z "$(docker ps -q)" ] || { echo "Another docker job is still running. Stopping."; exit 1; }
 
-T="$HOME/ASIC/SMACD/ihp-sg13-librelane-template"
-REF="$HOME/ASIC/SMACD/ihp-pdk-overlay/ihp-sg13g2/libs.ref"
-SYN="$(ls "$T"/librelane/runs/JS_SOC_FULL_GDS_2/*-yosys-synthesis/chip_top.nl.v 2>/dev/null | tail -n 1)"
-PNR="$T/librelane/runs/JS_SOC_FINAL/final/nl/chip_top.nl.v"
+# The defaults are the folders on our machine. reproduce.sh sets the JS_ variables.
+T="${JS_TEMPLATE:-$HOME/ASIC/SMACD/ihp-sg13-librelane-template}"
+REF="${JS_PDK_REF:-$HOME/ASIC/SMACD/ihp-pdk-overlay/ihp-sg13g2/libs.ref}"
+SYN="${JS_SYNTH_NETLIST:-$(ls "$T"/librelane/runs/JS_SOC_FULL_GDS_2/*-yosys-synthesis/chip_top.nl.v 2>/dev/null | tail -n 1)}"
+PNR="${JS_ROUTED_NETLIST:-$T/librelane/runs/JS_SOC_FINAL/final/nl/chip_top.nl.v}"
 LIB="$REF/sg13g2_stdcell/lib/sg13g2_stdcell_typ_1p20V_25C.lib"
 IO="$REF/sg13g2_io/verilog/sg13g2_io.v"
 for x in "$SYN" "$PNR" "$LIB" "$IO" "$T/src/chip_top.sv"; do
   [ -f "$x" ] || { echo "MISSING FILE: '$x'"; exit 1; }
 done
-W="$HOME/JS_SOC_equiv/$MODE"
+W="${JS_WORK:-$HOME/JS_SOC_equiv/$MODE}"
 mkdir -p "$W" && cd "$W" || exit 1
 rm -f ./*.log ./*.ys ./*.il ./*_eq.v ./convert.py
 
@@ -298,8 +299,8 @@ open(outfile, "w", encoding="utf8").write(s[:j] + "\n" + decl + s[j:i] + "\n".jo
 PYEOF
 
 yos() {  # script name without .ys
-  docker run --rm --memory=5g --memory-swap=16g --cpus=2 --user "$(id -u):$(id -g)" \
-    -e HOME=/tmp -v "$HOME:$HOME" -w "$W" ghcr.io/librelane/librelane:3.0.11 \
+  docker run --rm --memory="${JS_MEM:-5g}" --memory-swap="${JS_SWAP:-16g}" --cpus=2 --user "$(id -u):$(id -g)" \
+    -e HOME=/tmp -v "$HOME:$HOME" ${JS_MOUNT:+-v "$JS_MOUNT:$JS_MOUNT"} -w "$W" ghcr.io/librelane/librelane:3.0.11 \
     yosys -L "$1.log" "$1.ys" > /dev/null
   local rc=$?
   [ "$rc" = 0 ] && return 0
@@ -409,4 +410,4 @@ if grep -q "Unproven .equiv" equiv.log; then
   grep "Unproven .equiv" equiv.log | sed -E 's/.*: \\?//; s/ .*//; s/_gold$//; s/\[[0-9]+\]/[]/g' | sort | uniq -c | sort -rn | head -n 60
 fi
 if [ "$RC" = 0 ] && grep -q "Equivalence successfully proven" equiv.log; then echo "EQUIVALENCE ($MODE) PASSED"
-else echo "EQUIVALENCE ($MODE) NOT PROVEN"; fi
+else echo "EQUIVALENCE ($MODE) NOT PROVEN"; exit 1; fi

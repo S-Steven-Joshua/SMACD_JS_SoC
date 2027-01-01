@@ -5,13 +5,14 @@
 # Each netlist run is compared with the RTL run on every clock cycle.
 MODE="$1"
 case "$MODE" in synth|routed) ;; *) echo "Usage: bash run_gls.sh synth|routed"; exit 1;; esac
-[ -z "$(docker ps -q)" ] || { echo "Another docker job is still running. Stopping."; exit 1; }
+[ -n "${JS_ALLOW_BUSY:-}" ] || [ -z "$(docker ps -q)" ] || { echo "Another docker job is still running. Stopping."; exit 1; }
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-T="$HOME/ASIC/SMACD/ihp-sg13-librelane-template"
-REF="$HOME/ASIC/SMACD/ihp-pdk-overlay/ihp-sg13g2/libs.ref"
+# The defaults are the folders on our machine. reproduce.sh sets the JS_ variables.
+T="${JS_TEMPLATE:-$HOME/ASIC/SMACD/ihp-sg13-librelane-template}"
+REF="${JS_PDK_REF:-$HOME/ASIC/SMACD/ihp-pdk-overlay/ihp-sg13g2/libs.ref}"
 F="$T/librelane/runs/JS_SOC_FINAL/final"
-W="$HOME/JS_SOC_gls/$MODE"
+W="${JS_WORK:-$HOME/JS_SOC_gls/$MODE}"
 mkdir -p "$W" && cd "$W" || exit 1
 rm -f ./*.log ./*.txt ./*.vvp ./*.sdf ./nl_*.v
 
@@ -20,7 +21,7 @@ UDP="$REF/sg13g2_stdcell/verilog/sg13g2_udp.v"
 IO="$REF/sg13g2_io/verilog/sg13g2_io.v"
 NEED=("$HERE/chip_tb.v" "$STD" "$UDP" "$IO" "$T/src/chip_top.sv")
 if [ "$MODE" = synth ]; then
-  NL="$(ls "$T"/librelane/runs/JS_SOC_FULL_GDS_2/*-yosys-synthesis/chip_top.nl.v 2>/dev/null | tail -n 1)"
+  NL="${JS_SYNTH_NETLIST:-$(ls "$T"/librelane/runs/JS_SOC_FULL_GDS_2/*-yosys-synthesis/chip_top.nl.v 2>/dev/null | tail -n 1)}"
   NEED+=("$NL")
 else
   NL="$F/nl/chip_top.nl.v"
@@ -170,7 +171,7 @@ fi
 
 # Icarus from the LibreLane image
 RUN=(docker run --rm --memory=4g --user "$(id -u):$(id -g)" -e HOME=/tmp
-     -v "$HOME:$HOME" -w "$W" ghcr.io/librelane/librelane:3.0.11)
+     -v "$HOME:$HOME" ${JS_MOUNT:+-v "$JS_MOUNT:$JS_MOUNT"} -w "$W" ghcr.io/librelane/librelane:3.0.11)
 "${RUN[@]}" iverilog -V 2>/dev/null | head -n 1
 
 echo "=== RTL"
@@ -219,4 +220,4 @@ for c in $LIST; do
   else echo "OUTPUTS DIFFER FROM RTL"; cmp rtl_trace.txt "${c}_trace.txt"; OK=0; fi
 done
 NAME="$(echo "$MODE" | tr a-z A-Z)"
-[ $OK = 1 ] && echo "$NAME NETLIST SIMULATION PASSED" || echo "$NAME NETLIST SIMULATION NOT PASSED"
+if [ $OK = 1 ]; then echo "$NAME NETLIST SIMULATION PASSED"; else echo "$NAME NETLIST SIMULATION NOT PASSED"; exit 1; fi
