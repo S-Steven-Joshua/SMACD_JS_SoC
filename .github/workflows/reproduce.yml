@@ -1,0 +1,50 @@
+name: reproduce
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "What to run"
+        type: choice
+        default: reproduce
+        options: [reproduce, sim, layout, equiv-routed, equiv-rtl]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reproduce-${{ github.ref }}-${{ inputs.target || 'push' }}
+  cancel-in-progress: true
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      TARGET: ${{ inputs.target || 'reproduce' }}
+      THREADS: 4
+      JS_MEM: 14g
+      JS_SWAP: 17g
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the checks
+        run: make "$TARGET"
+      - name: Show the result
+        if: always()
+        run: |
+          if [ -f build/summary.txt ]; then
+            { echo '```'; cat build/summary.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ inputs.target || 'reproduce' }}
+          path: |
+            build/logs/
+            build/summary.txt
+            build/layout/*.lyrdb
+            build/equiv_*/*.log
+          if-no-files-found: ignore
